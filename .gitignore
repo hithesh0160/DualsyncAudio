@@ -1,0 +1,29 @@
+# Built binaries / packages
+*.exe
+*.pdb
+*.msix
+*.msixbundle
+*.msixupload
+*.appx
+*.cer
+*.pfx
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
