@@ -1,11 +1,11 @@
-# Publishing DualSync Audio to the Microsoft Store
+# Publishing DualSync Audio — Surround Sound to the Microsoft Store
 
 Microsoft waived the individual developer registration fee on Partner Center, so publishing to the Microsoft Store is **$0** (identity verification with a government ID + selfie is required). You also **do not** need to buy a commercial code-signing certificate for Store-only distribution—Microsoft signs the package for you during ingestion.
 
 ## Step 1: Register & Reserve Your App Name
 1. Sign up at [Microsoft Partner Center](https://partner.microsoft.com/dashboard) as an **Individual** developer (Windows & Xbox program).
 2. Complete identity verification.
-3. Click **Create a new app** → reserve a name (for example, `DualSync Audio` or a unique name if already taken).
+3. Click **Create a new app** → reserve a name (for example, `DualSync Audio — Surround Sound` or a unique name if already taken).
 4. Open **Product management → Product identity** and copy these exact three values:
    - `Package/Identity/Name`
    - `Package/Identity/Publisher` (`CN=...`)
@@ -17,7 +17,7 @@ Because DualSync Audio is a desktop WinForms `.NET Framework 4.x` app, it needs 
 ### Option A — Easiest (Visual Studio)
 1. Install **Visual Studio Community** (free) with the **Windows application development** workload.
 2. Create a **Windows Application Packaging Project** (or wrap the `.cs` files into a `.csproj` + Packaging Project).
-3. Put `DualSyncAudio.exe` in the package root, add the required PNG icons (`StoreLogo.png` 50×50, `Square44x44Logo.png` 44×44, `Square150x150Logo.png` 150×150, `Wide310x150Logo.png` 310×150), and set `AppxManifest.xml` fields from Step 1.
+3. Put `DualSyncAudio.exe` in the package root, include the generated PNG icons already prepared in `msix\Assets\` (`StoreLogo.png` 50×50, `Square44x44Logo.png` 44×44, `Square150x150Logo.png` 150×150, `Wide310x150Logo.png` 310×150), and set `AppxManifest.xml` fields from Step 1.
 4. Right-click the Packaging Project → **Publish → Create App Packages → Microsoft Store as [Your App]** → build `x64` Release `.msixupload`.
 
 ### Option B — Command Line (Windows SDK `makeappx.exe`)

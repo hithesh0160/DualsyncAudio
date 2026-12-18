@@ -13,7 +13,7 @@
     ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>DualSync Audio</DisplayName>
+    <DisplayName>DualSync Audio — Surround Sound</DisplayName>
     <PublisherDisplayName>YOUR_PUBLISHER_DISPLAY_NAME</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -29,7 +29,7 @@
   <Applications>
     <Application Id="DualSyncAudio" Executable="DualSyncAudio.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="DualSync Audio"
+        DisplayName="DualSync Audio — Surround Sound"
         Description="Play synchronized audio through your PC/laptop speakers and Bluetooth speaker."
         BackgroundColor="#182235"
         Square150x150Logo="Assets\Square150x150Logo.png"

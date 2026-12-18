@@ -22,8 +22,8 @@ namespace DualSyncAudio
                 if (!createdNew)
                 {
                     MessageBox.Show(
-                        "DualSync Audio is already running (check your system tray — right-click the tray icon and choose Stop & Exit before launching a newer version).",
-                        "DualSync Audio",
+                        "DualSync Audio — Surround Sound is already running (check your system tray — right-click the tray icon and choose Stop & Exit before launching a newer version).",
+                        "DualSync Audio — Surround Sound",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
                     return;

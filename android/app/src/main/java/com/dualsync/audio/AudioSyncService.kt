@@ -361,7 +361,7 @@ class AudioSyncService : Service() {
             PendingIntent.FLAG_IMMUTABLE
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("DualSync Audio Active")
+            .setContentTitle("DualSync Audio — Surround Sound")
             .setContentText("Playing media through Bluetooth + Phone Speaker")
             .setSmallIcon(android.R.drawable.ic_lock_silent_mode_off)
             .setContentIntent(openIntent)

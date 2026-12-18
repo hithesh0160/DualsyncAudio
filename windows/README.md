@@ -1,4 +1,4 @@
-﻿# DualSync Audio — Windows
+﻿# DualSync Audio — Surround Sound (Windows)
 
 A lightweight, driverless Windows 10/11 utility that plays system audio through **both your Bluetooth speaker and your laptop/PC speakers in sync** — without needing VB-Cable, Stereo Mix, or VoiceMeeter.
 

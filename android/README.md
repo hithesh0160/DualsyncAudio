@@ -1,6 +1,6 @@
-﻿# DualSync Audio — Android (Android 10+ / API 29+)
+﻿# DualSync Audio — Surround Sound (Android 10+ / API 29+)
 
-Kotlin Android app that mirrors device media playback to your **phone's built-in speaker** with an adjustable `0–450 ms` delay while your **Bluetooth speaker** plays normally.
+Kotlin Android app (launcher name: **DualSync Audio**) that mirrors device media playback to your **phone's built-in speaker** with an adjustable `0–450 ms` delay while your **Bluetooth speaker** plays normally.
 
 ## How It Works
 

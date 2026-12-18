@@ -6,6 +6,7 @@ if (-not (Test-Path $csc)) {
 }
 
 $outExe = Join-Path $PSScriptRoot "DualSyncAudio.exe"
+$icoPath = Join-Path $PSScriptRoot "app.ico"
 $sources = @(
     (Join-Path $PSScriptRoot "WasapiInterop.cs"),
     (Join-Path $PSScriptRoot "SettingsStore.cs"),
@@ -13,6 +14,12 @@ $sources = @(
     (Join-Path $PSScriptRoot "MainForm.cs"),
     (Join-Path $PSScriptRoot "Program.cs")
 )
+
+$extraArgs = @()
+if (Test-Path $icoPath) {
+    $extraArgs += "/win32icon:$icoPath"
+    $extraArgs += "/resource:$icoPath,DualSyncAudio.app.ico"
+}
 
 & $csc `
     /nologo `
@@ -23,6 +30,7 @@ $sources = @(
     /reference:System.dll `
     /reference:System.Drawing.dll `
     /reference:System.Windows.Forms.dll `
+    @extraArgs `
     $sources
 
 if ($LASTEXITCODE -ne 0) {

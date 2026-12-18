@@ -1,6 +1,6 @@
-﻿# DualSync Audio
+﻿# DualSync Audio — Surround Sound
 
-Play synchronized audio through both your **built-in PC / phone speakers** and a **Bluetooth speaker** at the same time — with live millisecond delay calibration, built-in test clicks, and no virtual audio cables required.
+Play synchronized audio through both your **built-in PC / phone speakers** and a **Bluetooth speaker** at the same time — turning two separate speakers into a synchronized surround soundstage with live millisecond calibration and zero virtual audio cables.
 
 ## Why It Exists
 

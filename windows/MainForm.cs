@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.IO;
+using System.Reflection;
 using System.Windows.Forms;
 
 namespace DualSyncAudio
@@ -67,7 +69,7 @@ namespace DualSyncAudio
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
-            Text = "DualSync Audio — Laptop + Bluetooth Speaker Sync";
+            Text = "DualSync Audio — Surround Sound";
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             AutoSize = true;
@@ -76,7 +78,7 @@ namespace DualSyncAudio
             BackColor = Color.FromArgb(244, 246, 250);
             ForeColor = Color.FromArgb(28, 32, 38);
 
-            _appIcon = CreateAppIcon();
+            _appIcon = LoadAppIcon(new Size(32, 32));
             Icon = _appIcon;
 
             var root = new TableLayoutPanel
@@ -102,7 +104,7 @@ namespace DualSyncAudio
             };
             var lblTitle = new Label
             {
-                Text = "DualSync Audio",
+                Text = "DualSync Audio — Surround Sound",
                 Font = new Font("Segoe UI", 13f, FontStyle.Bold),
                 ForeColor = Color.White,
                 AutoSize = true,
@@ -515,8 +517,8 @@ namespace DualSyncAudio
 
             _trayIcon = new NotifyIcon
             {
-                Icon = _appIcon,
-                Text = "DualSync Audio",
+                Icon = LoadAppIcon(SystemInformation.SmallIconSize),
+                Text = "DualSync Audio — Surround Sound",
                 ContextMenuStrip = trayMenu,
                 Visible = true
             };
@@ -1105,7 +1107,25 @@ namespace DualSyncAudio
             Close();
         }
 
-        private static Icon CreateAppIcon()
+        private static Icon LoadAppIcon(Size targetSize)
+        {
+            try
+            {
+                using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("DualSyncAudio.app.ico"))
+                {
+                    if (s != null)
+                    {
+                        return new Icon(s, targetSize);
+                    }
+                }
+            }
+            catch
+            {
+            }
+            return CreateFallbackIcon();
+        }
+
+        private static Icon CreateFallbackIcon()
         {
             using (var bmp = new Bitmap(32, 32))
             using (var g = Graphics.FromImage(bmp))

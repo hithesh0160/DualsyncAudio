@@ -19,6 +19,14 @@
             android:textStyle="bold" />
 
         <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Surround Sound — Phone + Bluetooth Sync"
+            android:textColor="#1456AF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
             android:id="@+id/txtBtStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
