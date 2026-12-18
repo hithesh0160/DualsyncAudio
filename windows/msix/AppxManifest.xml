@@ -5,16 +5,16 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap rescap">
 
-  <!-- Replace Name, Publisher, and PublisherDisplayName with exact values from Partner Center -> Product Identity -->
+  <!-- Values matched to Microsoft Partner Center -> Product identity (Store ID: 9NZT0FWVT79K) -->
   <Identity
-    Name="YOUR_PARTNER_CENTER_IDENTITY_NAME"
-    Publisher="CN=YOUR_PARTNER_CENTER_PUBLISHER_GUID"
+    Name="HitheshPuthran.DualSyncAudioSurroundSound"
+    Publisher="CN=F9B529FB-99D7-4E78-AF8E-42FA5079113F"
     Version="2.0.0.0"
     ProcessorArchitecture="x64" />
 
   <Properties>
     <DisplayName>DualSync Audio — Surround Sound</DisplayName>
-    <PublisherDisplayName>YOUR_PUBLISHER_DISPLAY_NAME</PublisherDisplayName>
+    <PublisherDisplayName>Hithesh Puthran</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 

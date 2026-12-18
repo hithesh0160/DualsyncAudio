@@ -28,6 +28,36 @@ jobs:
           name: DualSyncAudio-Windows-x64
           path: windows/DualSyncAudio.exe
 
+      - name: Package Microsoft Store MSIX
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $makeappx = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makeappx.exe" -ErrorAction SilentlyContinue |
+            Sort-Object FullName -Descending |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $makeappx) {
+            throw "makeappx.exe not found on windows-latest runner"
+          }
+          Write-Host "Using $makeappx"
+          $pkgDir = Join-Path $PWD "msix_pkg"
+          if (Test-Path $pkgDir) { Remove-Item $pkgDir -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path "$pkgDir\Assets" | Out-Null
+          Copy-Item ".\windows\DualSyncAudio.exe" "$pkgDir\DualSyncAudio.exe" -Force
+          Copy-Item ".\windows\msix\AppxManifest.xml" "$pkgDir\AppxManifest.xml" -Force
+          Copy-Item ".\windows\msix\Assets\*.png" "$pkgDir\Assets\" -Force
+          $outMsix = Join-Path $PWD "DualSyncAudio_2.0.0.0_x64.msix"
+          & $makeappx pack /o /d $pkgDir /p $outMsix
+          if ($LASTEXITCODE -ne 0) {
+            throw "makeappx pack failed with exit code $LASTEXITCODE"
+          }
+          Write-Host "Created $outMsix"
+
+      - name: Upload Microsoft Store MSIX
+        uses: actions/upload-artifact@v4
+        with:
+          name: DualSyncAudio-MicrosoftStore-MSIX
+          path: DualSyncAudio_2.0.0.0_x64.msix
+
   build-android:
     runs-on: ubuntu-latest
     steps:
