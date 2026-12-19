@@ -5,11 +5,16 @@
 
 DualSync Audio — Surround Sound (Windows and Android) is built to run **100% locally on your device**.
 
-## Data Collection
+## Data Collection & Advertising
 
-- We do **not** collect, store, transmit, sell, or share any personal information.
-- We do **not** include analytics, tracking SDKs, crash telemetry, or advertising.
-- The app does **not** make network requests or send audio off your device.
+### Windows App (Microsoft Store)
+- **100% offline and ad-free:** Does **not** include ads, analytics, tracking SDKs, crash telemetry, or network requests.
+- Does **not** collect, store, transmit, sell, or share any personal information.
+
+### Android App
+- Uses **Google AdMob** (Google Mobile Ads SDK) to display a banner ad at the bottom of the screen.
+- Google AdMob may collect device identifiers (such as the Android Advertising ID), IP address, and ad interaction data in accordance with [Google's Privacy Policy](https://policies.google.com/privacy).
+- Our own code does **not** collect, store, or transmit any personal information or audio.
 
 ## Audio Access
 

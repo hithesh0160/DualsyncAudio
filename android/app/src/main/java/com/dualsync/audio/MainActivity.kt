@@ -13,12 +13,21 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.Gravity
+import android.view.View
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.MobileAds
 
 class MainActivity : AppCompatActivity() {
 
@@ -30,6 +39,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var seekPhoneVol: SeekBar
     private lateinit var btnStartStop: Button
     private lateinit var btnTestClick: Button
+    private lateinit var adContainer: FrameLayout
+    private var adView: AdView? = null
 
     private lateinit var audioManager: AudioManager
     private lateinit var projectionManager: MediaProjectionManager
@@ -71,6 +82,13 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        val rootLayout = findViewById<View>(R.id.rootLayout)
+        ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
+
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         projectionManager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
 
@@ -82,6 +100,9 @@ class MainActivity : AppCompatActivity() {
         seekPhoneVol = findViewById(R.id.seekPhoneVol)
         btnStartStop = findViewById(R.id.btnStartStop)
         btnTestClick = findViewById(R.id.btnTestClick)
+        adContainer = findViewById(R.id.adContainer)
+
+        setupAdMobBanner()
 
         val prefs = getSharedPreferences("dualsync_prefs", Context.MODE_PRIVATE)
         val savedDelay = prefs.getInt("delay_ms", 180).coerceIn(0, 450)
@@ -153,6 +174,16 @@ class MainActivity : AppCompatActivity() {
         refreshBluetoothStatus()
     }
 
+    override fun onPause() {
+        adView?.pause()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        adView?.resume()
+    }
+
     override fun onStop() {
         super.onStop()
         audioManager.unregisterAudioDeviceCallback(deviceCallback)
@@ -160,7 +191,32 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         AudioSyncService.stateListener = null
+        adView?.destroy()
+        adView = null
         super.onDestroy()
+    }
+
+    private fun setupAdMobBanner() {
+        Thread {
+            MobileAds.initialize(applicationContext) {
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    val banner = AdView(this).apply {
+                        setAdSize(AdSize.BANNER)
+                        adUnitId = BuildConfig.ADMOB_BANNER_ID
+                        layoutParams = FrameLayout.LayoutParams(
+                            FrameLayout.LayoutParams.WRAP_CONTENT,
+                            FrameLayout.LayoutParams.WRAP_CONTENT,
+                            Gravity.CENTER
+                        )
+                    }
+                    adContainer.removeAllViews()
+                    adContainer.addView(banner)
+                    banner.loadAd(AdRequest.Builder().build())
+                    adView = banner
+                }
+            }
+        }.start()
     }
 
     private fun nudgeDelay(delta: Int) {

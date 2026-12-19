@@ -15,6 +15,19 @@ Kotlin Android app (launcher name: **DualSync Audio**) that mirrors device media
 - **Permission prompt:** Android requires tapping **Start now** on the system capture confirmation dialog each time you start sync.
 - **Single direction:** Android only delays the phone speaker to match Bluetooth (`0–450 ms`).
 
+## Google AdMob Banner Setup
+
+The Android app includes a bottom banner powered by **Google AdMob** (`play-services-ads:23.6.0`), configured via environment variables in [`app/build.gradle.kts`](app/build.gradle.kts). By default it uses **Google's official test IDs** so test builds show safe test ads immediately.
+
+To go live with your own AdMob account (do **not** reuse another app's App ID):
+
+1. Open [Google AdMob](https://admob.google.com) → **Apps → Add app** → create a new **Android** app for **DualSync Audio**.
+2. Create a **Banner** ad unit under that app.
+3. In GitHub → **Settings → Secrets and variables → Actions**, add:
+   - `ADMOB_APP_ID`: `ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY`
+   - `ADMOB_BANNER_ID`: `ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ`
+4. Re-run the **Build Windows & Android** workflow (or push a commit). Your existing `app-ads.txt` entry (`google.com, pub-3790076266994613, DIRECT, f08c47fec0942fa0`) applies automatically when hosted on your Play Store developer website.
+
 ## Getting the APK
 
 - **Download from GitHub Actions:** Check the **Actions** tab on [GitHub](https://github.com/hithesh0160/DualsyncAudio/actions) and download `DualSyncAudio-Android-Debug-APK`.
